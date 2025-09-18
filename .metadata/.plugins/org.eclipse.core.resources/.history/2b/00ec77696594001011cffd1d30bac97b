@@ -1,0 +1,28 @@
+package com.SeleniumTest;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+public class Registration {
+	static WebDriver driver;
+
+	public static WebDriver getDriver() {
+		return driver = new ChromeDriver();
+	} 
+
+	public static void main(String[] args) {
+		driver = Registration.getDriver();
+		driver.get("https://demowebshop.tricentis.com/");
+		
+		try {
+			//Click on register link
+			driver.findElement(By.linkText("Register")).click();
+			
+		}catch(Exception e) {
+			e.printStackTrace();
+		}
+
+	}
+
+}

@@ -1,0 +1,31 @@
+package com.SeleniumTest;
+
+import java.awt.RenderingHints.Key;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.Keys;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+public class AddToCart {
+
+	static WebDriver driver;
+
+	public static WebDriver getDriver() {
+		return driver = new ChromeDriver();
+	}
+	public static void SearchProduct() {
+		WebElement search = driver.findElement(By.id("small-searchterms"));
+		search.sendKeys("search", Keys.ENTER);
+	}
+	public static void main(String[] args) {
+		
+		//Search product
+		driver = Registration.getDriver();
+		driver.get("https://demowebshop.tricentis.com/");
+		
+		
+	}
+
+}

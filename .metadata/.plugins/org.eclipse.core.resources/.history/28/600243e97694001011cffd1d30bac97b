@@ -1,0 +1,39 @@
+package com.Desktop;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+
+public class DesktopLogin {
+	static WebDriver driver;
+
+	public static WebDriver getDriver() {
+		return driver = new ChromeDriver();
+	}
+	
+	public static void login() {
+		driver.findElement(By.xpath("//a[@class='ico-login']")).click();
+	}
+
+
+	public static void registration() {
+		try {
+			
+
+		} catch (Exception e) {
+			e.printStackTrace();
+		} finally {
+			//driver.quit();
+		}
+	}
+
+	public static void main(String[] args) {
+		driver = DesktopLogin.getDriver();
+		driver.get("https://demowebshop.tricentis.com/");
+
+		DesktopLogin.login();
+	}
+
+}

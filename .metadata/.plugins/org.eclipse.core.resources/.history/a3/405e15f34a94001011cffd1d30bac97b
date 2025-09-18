@@ -1,0 +1,44 @@
+package UserAuthentication;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+public class Facebook {
+
+	static WebDriver driver;
+
+	public static WebDriver getDriver() {
+		return driver = new ChromeDriver();
+	}
+
+	public static void customClick() {
+		driver.findElement(By.xpath("//label[text()='Female']")).click();
+	}
+
+	public static void maleClick() {
+		driver.findElement(By.xpath("//label[text()='Male']")).click();
+	}
+
+	public static void femaleClick() {
+		driver.findElement(By.xpath("//label[text()='Custom']")).click();
+	}
+
+	public static void main(String[] args) {
+
+		driver = Facebook.getDriver();
+		driver.get("https://facebook.com");
+		try {
+			driver.findElement(By.linkText("Create new account")).click();
+
+			Facebook.customClick();
+			Thread.sleep(2000);
+			Facebook.maleClick();
+			Thread.sleep(2000);
+			Facebook.femaleClick();
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+	}
+
+}

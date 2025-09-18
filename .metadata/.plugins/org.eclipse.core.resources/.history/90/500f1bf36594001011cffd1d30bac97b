@@ -1,0 +1,38 @@
+package com.SeleniumTest;
+
+import java.util.List;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+public class Registration {
+	static WebDriver driver;
+
+	public static WebDriver getDriver() {
+		return driver = new ChromeDriver();
+	} 
+
+	public static void maleClick() {
+		driver.findElement(By.xpath("//label[text()='Male']]")).click();
+	}
+
+	public static void femaleClick() {
+		driver.findElement(By.xpath("//label[text()='Female']")).click();
+	}
+	public static void main(String[] args) {
+		driver = Registration.getDriver();
+		driver.get("https://demowebshop.tricentis.com/");
+		
+		try {
+			//Click on register link
+			driver.findElement(By.linkText("Register")).click();
+			
+			Registration.maleClick();
+		}catch(Exception e) {
+			e.printStackTrace();
+		}
+
+	}
+
+}

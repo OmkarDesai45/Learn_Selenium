@@ -1,0 +1,57 @@
+package com.sales;
+
+import java.util.Scanner;
+
+public class Login {
+	public static void addition(int a, int b) {
+		System.out.println("Addition : "+(a+b));
+	}
+	public static void substract(int a, int b) {
+		System.out.println("Addition : "+(a-b));
+	}
+	public static void multiply(int a, int b) {
+		System.out.println("Addition : "+(a*b));
+	}
+	public static String returnName(String name) {
+		return "Hello "+name+" sir!";
+	}
+	public static void main(String[] args) {
+		Scanner sc = new Scanner(System.in);
+		String ch = "y";
+		System.out.println("Enter name: ");
+		String firstName = sc.next();
+		System.out.println(Login.returnName(firstName));
+		try {
+			while(ch.equals("y")||ch.equals("y"))
+			{
+				System.out.println("Would you like to continue (y/n) : ");
+				ch = sc.next();
+				System.out.println("Would you like perform (Enter Number)\n1. Addition\n2. Substraction\n3. Multiplication");
+				int action = sc.nextInt();
+				System.out.println("Enter Num 1: ");
+				int num1 = sc.nextInt();
+				System.out.println("Enter Num 2: ");
+				int num2 = sc.nextInt();
+				switch(action) {
+				case 1:
+					Login.addition(num1, num2);
+					break;
+				case 2:
+					Login.substract(num1, num2);
+					break;
+				case 3:
+					Login.multiply(num1, num2);
+					break;	
+				default:
+					System.out.println("Enter Valid Number of Action:");
+				}
+			}
+			System.out.println("Thank You!");
+		}catch (Exception e) {
+			e.printStackTrace();
+		}
+		finally{
+			sc.close();
+		}
+	}
+}

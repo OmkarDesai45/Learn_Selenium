@@ -1,0 +1,47 @@
+package com.SeleniumTest;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.Keys;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+public class AddToCart {
+
+	static WebDriver driver;
+
+	public static WebDriver getDriver() {
+		return driver = new ChromeDriver();
+	}
+	public static void SearchProduct() {
+		WebElement search = driver.findElement(By.id("small-searchterms"));
+		search.sendKeys("laptop", Keys.ENTER);
+		
+		search = driver.findElement(By.id("small-searchterms"));
+		search.clear();
+		
+		search.sendKeys("Bag", Keys.ENTER);
+
+		try {
+			driver.findElement(By.xpath("//input[@class='button-2 product-box-add-to-cart-button']")).click();
+			Thread.sleep(2000);
+			driver.findElement(By.linkText("Shopping cart")).click();
+			
+			
+		}catch(Exception e) {
+			e.printStackTrace();
+		}
+	}
+	
+	
+	public static void main(String[] args) {
+		
+		//Search product
+		driver = Registration.getDriver();
+		driver.get("https://demowebshop.tricentis.com/");
+		
+		AddToCart.SearchProduct();
+		
+	}
+
+}

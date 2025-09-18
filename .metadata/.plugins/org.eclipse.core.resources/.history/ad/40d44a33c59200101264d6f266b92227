@@ -1,0 +1,21 @@
+package com.sales;
+
+import java.util.Scanner;
+
+public class Login {
+
+//	public static String returnSirName() {
+//		return "Hello Karan Sir";
+//	}
+	public static void main(String[] args) {
+		Scanner sc = new Scanner(System.in);
+//		try {
+//			System.out.println("Hello Karan Sir!");			
+//		}catch (Exception e) {
+//			// TODO: handle exception
+//		}
+		finally{
+			sc.close();
+		}
+	}
+}

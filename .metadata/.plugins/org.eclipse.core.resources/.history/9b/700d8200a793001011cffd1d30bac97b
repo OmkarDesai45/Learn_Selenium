@@ -1,0 +1,17 @@
+package UserAuthentication;
+
+import java.net.http.WebSocket;
+
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+public class WindowChange {
+	WebDriver driver;
+	public static WebDriver getDriver() {
+		return driver = new ChromeDriver();
+	}
+	public static void main(String[] args) {
+	
+	}
+
+}

@@ -1,0 +1,44 @@
+package UserAuthentication;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+public class Facebook {
+	
+	static WebDriver driver;
+	public static WebDriver getDriver() {
+		return driver = new ChromeDriver();
+	}
+	public static void customClick() {
+		driver.findElement(By.xpath("//label[text()='Female']")).click();
+	}
+	public static void maleClick() {
+		driver.findElement(By.xpath("//label[text()='Male']")).click();
+	}
+	public static void femaleClick() {
+		driver.findElement(By.xpath("//label[text()='Custom']")).click();
+	}
+	public static void main(String[] args) throws InterruptedException {
+
+		driver = Facebook.getDriver();
+		driver.get("https://facebook.com");
+		driver.findElement(By.linkText("Create new account")).click();
+//		for(int i=1;i<=2;i++) {
+//			WebElement gender = driver.findElement(By.xpath("//input[@name = 'sex' and @value = '"+i+"']"));
+//
+//			if(!gender.isSelected()) {
+//				gender.click();
+//			}
+//		}
+		
+		Facebook.customClick();
+		Thread.sleep(2000);
+		Facebook.maleClick();
+		Thread.sleep(2000);
+		Facebook.femaleClick();
+
+		
+	}
+
+}

@@ -1,0 +1,11 @@
+package com.sales;
+
+public abstract class RBI {
+	public void account() {
+		System.out.println("Account");
+	}
+	public void loan() {
+		System.out.println("Loan");
+	}
+	abstract void interest();
+}

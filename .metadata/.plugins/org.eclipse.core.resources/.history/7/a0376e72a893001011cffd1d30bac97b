@@ -1,0 +1,22 @@
+package UserAuthentication;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+public class WindowChange {
+	static WebDriver driver;
+	public static WebDriver getDriver() {
+		return driver = new ChromeDriver();
+	}
+	public static void main(String[] args) {
+		driver = WindowChange.getDriver();
+		driver.get("https://facebook.com");
+		
+		driver.findElement(By.linkText("Create new account")).click();
+		String mainId = driver.getWindowHandle();
+		
+		driver.findElement(By.linkText("Privacy Policy")).click();
+	}
+
+}

@@ -1,0 +1,19 @@
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+import com.Desktop.DesktopLogin;
+
+public class AddDesktop{
+	static WebDriver driver;
+
+	public static WebDriver getDriver() {
+		return driver = new ChromeDriver();
+	}
+	
+	public static void main(String[] args) {
+		driver = DesktopLogin.getDriver();
+		driver.get("https://demowebshop.tricentis.com/");
+
+		//DesktopLogin.login();
+	}
+}

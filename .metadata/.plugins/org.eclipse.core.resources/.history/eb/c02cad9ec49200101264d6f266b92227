@@ -1,0 +1,12 @@
+package com.sales;
+
+public class Login {
+	
+	public static String returnSirName() {
+		return "Hello Karan Sir";
+	}
+	public static void main(String[] args) {
+		//System.out.println("Hello Karan Sir!");
+		System.out.println(Login.returnSirName());
+	}
+} 

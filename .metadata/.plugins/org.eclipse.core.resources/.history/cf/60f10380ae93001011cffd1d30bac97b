@@ -1,0 +1,28 @@
+package UserAuthentication;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+public class Search{
+	static WebDriver driver;
+	public static WebDriver getDriver() {
+		return driver = new ChromeDriver();
+	}
+	public static void main(String[] args) {
+
+		driver = Search.getDriver();
+		driver.get("https://amazon.in/");
+		
+		WebElement searchBox = driver.findElement(By.id("twotabsearchtextbox"));
+		searchBox.sendKeys("iphone 16");
+		
+		driver.findElement(By.id("nav-search-submit-button")).click();
+		
+		driver.findElement(By.id("a-autoid-1-announce")).click();
+		
+		driver.findElement(By.id("nav-cart-text-container")).click();
+
+	}
+}

@@ -1,0 +1,18 @@
+package UserAuthentication;
+
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+public class Launch {
+
+	public void setup() {
+		//open browser
+		WebDriver chromeDriver = new ChromeDriver();
+	}
+	
+	public static void main(String[] args) {
+		
+
+	}
+
+}

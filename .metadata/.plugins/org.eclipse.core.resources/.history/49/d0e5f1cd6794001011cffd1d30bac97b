@@ -1,0 +1,59 @@
+package com.SeleniumTest;
+
+import java.util.List;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+public class Registration {
+	static WebDriver driver;
+
+	public static WebDriver getDriver() {
+		return driver = new ChromeDriver();
+	} 
+
+	public static void maleClick() {
+		driver.findElement(By.xpath("//input[@name='Gender' and @value='M']")).click();
+	}
+
+	public static void femaleClick() {
+		driver.findElement(By.xpath("//input[@name='Gender' and @value='F']")).click();
+	}
+	public static void main(String[] args) {
+		driver = Registration.getDriver();
+		driver.get("https://demowebshop.tricentis.com/");
+		
+		try {
+			//Click on register link
+			driver.findElement(By.linkText("Register")).click();
+			
+			Registration.maleClick();
+			
+			WebElement firstName = driver.findElement(By.id("FirstName"));
+			firstName.sendKeys("Ganesh");
+			
+			WebElement lastName = driver.findElement(By.id("LastName"));
+			lastName.sendKeys("Rane");
+			
+			WebElement email = driver.findElement(By.id("Email"));
+			email.sendKeys("abc1@gmail.com");
+			
+			WebElement password1 = driver.findElement(By.id("Password"));
+			password1.sendKeys("123456789");
+			
+			WebElement password2 = driver.findElement(By.id("ConfirmPassword"));
+			password2.sendKeys("123456789");
+			
+			driver.findElement(By.id("register-button")).click();
+			
+		}catch(Exception e) {
+			
+			
+			e.printStackTrace();
+		}
+
+	}
+
+}

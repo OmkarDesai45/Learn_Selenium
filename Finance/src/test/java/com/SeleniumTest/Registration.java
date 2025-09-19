@@ -5,6 +5,8 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 
+import UserAuthentication.ScreenActivity;
+
 public class Registration {
 	static WebDriver driver;
 
@@ -35,7 +37,7 @@ public class Registration {
 			lastName.sendKeys("Parivartan");
 
 			WebElement email = driver.findElement(By.id("Email"));
-			email.sendKeys("jgsBDJBbkbd@gmail.com");
+			email.sendKeys("bxvywvhvasv@gmail.com");
 
 			WebElement password1 = driver.findElement(By.id("Password"));
 			password1.sendKeys("123456789");
@@ -44,6 +46,8 @@ public class Registration {
 			password2.sendKeys("123456789");
 
 			driver.findElement(By.id("register-button")).click();
+			String msg = ScreenActivity.takeScreenShot();
+			System.out.println("Message = "+msg);
 			Thread.sleep(2000);
 
 		} catch (Exception e) {
